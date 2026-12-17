@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("lesson_4_maze_generation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0be4974620c2303001ad3e5416df3bab6b82a13e")]
 [assembly: System.Reflection.AssemblyProductAttribute("lesson_4_maze_generation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("lesson_4_maze_generation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -7,13 +7,14 @@ using System.Linq;
 public class Backtracker
 {
     private static Cell _current;
+    private readonly List<Step> _stepPath = new List<Step>();
     private readonly Stack<Cell> _stack = new Stack<Cell>();
     private readonly Dictionary<Cell, bool> _visited = new Dictionary<Cell, bool>();
 
     /// <summary>
     /// Updates current map generating maze via seed
     /// </summary>
-    public Map UpdateMapGeneratingMaze(Map map, int seed)
+    public List<Step> UpdateMapGeneratingMaze(Map map, int seed)
     {
         if (map.Length <= 0)
             throw new Exception("Map doesn't have elements"); 
@@ -54,6 +55,7 @@ public class Backtracker
                 
                 _stack.Push(nextCell);
                 _visited.Add(nextCell, true);
+                _stepPath.Add(new Step(_current, nextCell));
 
                 ChangeWallState(_current, nextCell);
 
@@ -61,7 +63,7 @@ public class Backtracker
             }
         }
 
-        return map;
+        return _stepPath;
     }
 
     private void ChangeWallState(Cell currentCell, Cell nextCell)

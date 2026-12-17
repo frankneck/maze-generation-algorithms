@@ -12,3 +12,4 @@ C:\Users\finnf\Documents\Master-degree\1-course\1-semester\algo\lesson_4_maze_ge
 C:\Users\finnf\Documents\Master-degree\1-course\1-semester\algo\lesson_4_maze_generation\obj\Debug\net10.0\lesson_4_maze_generation.pdb
 C:\Users\finnf\Documents\Master-degree\1-course\1-semester\algo\lesson_4_maze_generation\obj\Debug\net10.0\lesson_4_maze_generation.genruntimeconfig.cache
 C:\Users\finnf\Documents\Master-degree\1-course\1-semester\algo\lesson_4_maze_generation\obj\Debug\net10.0\ref\lesson_4_maze_generation.dll
+C:\Users\finnf\Documents\Master-degree\1-course\1-semester\algo\lesson_4_maze_generation\obj\Debug\net10.0\lesson_4_maze_generation.sourcelink.json

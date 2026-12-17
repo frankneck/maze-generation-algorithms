@@ -1,92 +1,105 @@
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 internal sealed class Renderer
 {
-    private char _wallChar = '#';
-    private char _verticeChar = ' ';
+    private const char WALL_CHAR = '#';
+    private const char SPACE_CHAR = ' ';
+
     private Map _currentMap;
+    private List<Step> _stepPath;
 
     private char[,] _mapRenderer;
     private int _mapRendererWidth => _currentMap.Width * 2 + 1; 
     private int _mapRendererHeight => _currentMap.Height * 2 + 1;
 
-    public Renderer(Map map)
+    public Renderer(Map map, List<Step> path)
     {
         _currentMap = map;
+        _stepPath = path;
+
         _mapRenderer = new char[_mapRendererHeight, _mapRendererWidth];
     }
 
-    public void UpdateMap(Map map)
+    public void UpdateMap(Map map, List<Step> path)
     {
         _currentMap = map;
+        _stepPath = path;
+
         _mapRenderer = new char[_mapRendererHeight, _mapRendererWidth];
     }
 
-    public void Update()
-    {
-        UpdateMapRenderer();
-        RenderMap(); 
-    }
-
-    private void RenderMap()
-    {
-        for (int y = 0; y < _mapRenderer.GetLength(0); y++)
-        {
-            for (int x = 0; x < _mapRenderer.GetLength(1); x++)
-            {
-                Console.Write(_mapRenderer[y, x]);
-            }
-            
-            Console.WriteLine();
-        }
-    }
-
-    private void UpdateMapRenderer()
+    public void Start()
     {
         for (int y = 0; y < _mapRendererHeight; y++)
         {
             for (int x = 0; x < _mapRendererWidth; x++)
             {
-                _mapRenderer[y, x] = _wallChar;
+                _mapRenderer[y, x] = WALL_CHAR;
             }
         }
+    }
 
-        for (int y = _currentMap.Height - 1; y >= 0; y--)
+    public async Task Update()
+    {
+        await UpdateMapRenderer();
+    }
+
+    private async Task RenderMap()
+    {
+        Console.Clear();
+
+        for (int y = 0; y < _mapRendererHeight; y++)
         {
-            for (int x = 0; x < _currentMap.Width; x++)
+            for (int x = 0; x < _mapRendererWidth; x++)
             {
-                Cell cell = _currentMap[x, y];
-
-                int renderY = 2 * (_currentMap.Height - 1 - cell.y) + 1;
-                int renderX = 2 * cell.x + 1;
-
-                // Сама клетка
-                _mapRenderer[renderY, renderX] = _verticeChar;
-
-                // Up
-                if ((cell.WallState & WallState.Up) == 0)
-                {
-                    _mapRenderer[renderY - 1, renderX] = _verticeChar;
-                }
-
-                // Down
-                if ((cell.WallState & WallState.Down) == 0)
-                {
-                    _mapRenderer[renderY + 1, renderX] = _verticeChar;
-                }
-
-                // Left
-                if ((cell.WallState & WallState.Left) == 0)
-                {
-                    _mapRenderer[renderY, renderX - 1] = _verticeChar;
-                }
-
-                // Right
-                if ((cell.WallState & WallState.Right) == 0)
-                {
-                    _mapRenderer[renderY, renderX + 1] = _verticeChar;
-                }
+                Console.Write(_mapRenderer[y, x]);
             }
+            Console.WriteLine();
         }
+
+        await Task.Delay(100);
+    }
+
+    private async Task UpdateMapRenderer()
+    { 
+        RenderCell(_currentMap[0, 0]);
+
+        await Task.Delay(10);
+
+        for (int i = 0; i < _stepPath.Count; i++)
+        {
+            Cell current = _stepPath[i].Current;
+            Cell next = _stepPath[i].Next;
+
+            RenderPassage(current, next);
+
+            await RenderMap(); 
+        }
+    }
+
+    private void RenderPassage(Cell current, Cell next)
+    {
+        int currentX = 2 * current.x + 1;
+        int currentY = 2 * (_currentMap.Height - 1 - current.y) + 1;
+
+        int nextX = 2 * next.x + 1;
+        int nextY = 2 * (_currentMap.Height - 1 - next.y) + 1; 
+
+        int passageX = (nextX + currentX) / 2;
+        int passageY = (nextY + currentY) / 2;
+
+        _mapRenderer[passageY, passageX] = SPACE_CHAR;
+
+        RenderCell(next);
+    }
+
+    private void RenderCell(Cell cell)
+    {
+        int currentX = 2 * cell.x + 1;
+        int currentY = 2 * (_currentMap.Height - 1 - cell.y) + 1;
+
+        _mapRenderer[currentY, currentX] = SPACE_CHAR;
     }
 }
