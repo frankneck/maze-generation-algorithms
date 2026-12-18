@@ -7,7 +7,7 @@ public class Cell
 
     public WallState WallState = WallState.Up | WallState.Right | WallState.Left | WallState.Down;
 
-    public Cell(int x, int y)
+    public Cell(int x = 0, int y = 0)
     {
         this.x = x;
         this.y = y;

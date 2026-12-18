@@ -5,7 +5,8 @@ using System.Threading.Tasks;
 internal sealed class Renderer
 {
     private const char WALL_CHAR = '#';
-    private const char SPACE_CHAR = ' ';
+    private const char SPACE_CHAR = '/';
+    private const int DELAY_MS = 100;
 
     private Map _currentMap;
     private List<Step> _stepPath;
@@ -59,7 +60,7 @@ internal sealed class Renderer
             Console.WriteLine();
         }
 
-        await Task.Delay(100);
+        await Task.Delay(DELAY_MS);
     }
 
     private async Task UpdateMapRenderer()

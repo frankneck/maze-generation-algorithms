@@ -4,23 +4,25 @@ using System.Threading.Tasks;
 
 internal class Program
 {
-    const int MAP_WIDTH = 15;
-    const int MAP_HEIGHT = 5;
+    const int MAP_WIDTH = 7;
+    const int MAP_HEIGHT = 4;
 
     public static async Task<int> Main(string[] args)
     {
-        // 1. Создаем пустую карту размером N x N
+        // Create map N x N
         Map map = new Map(width: MAP_WIDTH, height: MAP_HEIGHT);
 
-        // 3. Создаем объект бэктрекер и с помощью него обновляем
+        // Create backtracker object
         Backtracker backtracker = new Backtracker();
+        Prim prim = new Prim();
+
         Random random = new Random();
 
         int seed = random.Next(int.MaxValue);
-        var stepPath = backtracker.UpdateMapGeneratingMaze(map, seed);
+        List<Step> path = prim.GenerateMaze(map, seed);
 
-        // 2. Отображаем карту
-        Renderer renderer = new Renderer(map, stepPath);
+        // Create renderer with map
+        Renderer renderer = new Renderer(map, path);
 
         renderer.Start();
 
