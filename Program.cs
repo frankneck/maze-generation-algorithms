@@ -4,31 +4,32 @@ using System.Threading.Tasks;
 
 internal class Program
 {
-    const int MAP_WIDTH = 7;
-    const int MAP_HEIGHT = 4;
+    const int MAP_WIDTH = 15;
+    const int MAP_HEIGHT = 5;
 
     public static async Task<int> Main(string[] args)
     {
         // Create map N x N
         Map map = new Map(width: MAP_WIDTH, height: MAP_HEIGHT);
 
-        // Create backtracker object
-        Backtracker backtracker = new Backtracker();
+        Backtracking backtracker = new Backtracking();
+        Kruskal kruskal = new Kruskal();
         Prim prim = new Prim();
 
         Random random = new Random();
 
         int seed = random.Next(int.MaxValue);
-        List<Step> path = prim.GenerateMaze(map, seed);
+
+        List<Step> path1 = prim.GenerateMaze(map, seed);
 
         // Create renderer with map
-        Renderer renderer = new Renderer(map, path);
+        Renderer mapRenderer1 = new Renderer(map, path1);
 
-        renderer.Start();
+        mapRenderer1.Start();
 
         while (true)
         {
-            await renderer.Update();
+            await mapRenderer1.Update();
         }
     }
 }

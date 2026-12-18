@@ -4,7 +4,6 @@ public class Cell
 {
     public int x { get; }
     public int y { get; }
-
     public WallState WallState = WallState.Up | WallState.Right | WallState.Left | WallState.Down;
 
     public Cell(int x = 0, int y = 0)

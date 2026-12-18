@@ -6,7 +6,7 @@ internal sealed class Renderer
 {
     private const char WALL_CHAR = '#';
     private const char SPACE_CHAR = '/';
-    private const int DELAY_MS = 100;
+    private const int DELAY_MS = 500;
 
     private Map _currentMap;
     private List<Step> _stepPath;

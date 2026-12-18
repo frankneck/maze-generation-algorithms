@@ -4,7 +4,7 @@ using System.Linq;
 
 
 // This object update map generating maze via Backtracking
-public class Backtracker : MazeGenerator
+public class Backtracking : MazeGenerator
 {
     private readonly Stack<Cell> _stack = new Stack<Cell>();
     private readonly Dictionary<Cell, bool> _visited = new Dictionary<Cell, bool>();
